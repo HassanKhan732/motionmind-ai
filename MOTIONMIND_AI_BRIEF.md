@@ -175,6 +175,11 @@ Do not begin hand tracking until instructed.
 - [x] Level 2: Collect and review samples for the target gestures
 - [x] Level 2: Train and evaluate the gesture classifier
 - [x] Level 2 complete (git tag v0.2-level2, evaluation report, and live demo)
-- [ ] Level 3: Temporal sliding window and velocity feature pipeline
-- [ ] Level 3: Movement-based gesture dataset (swipe, circle, wave)
-- [ ] Level 3: Train and evaluate temporal sequence model (LSTM / Transformer)
+- [x] Level 3: Temporal sliding window and velocity feature pipeline
+- [x] Level 3: Movement-based gesture dataset (swipe, circle, wave)
+- [x] Level 3: Train and evaluate temporal sequence model (LSTM / Transformer)
+- [x] Level 3 complete (git tag v0.3-level3, ONNX export, and real-time pose+motion recognition)
+- [ ] Level 4: MediaPipe Pose & Face perception and skeletal rig feature extraction
+- [ ] Level 4: Custom GLSL shaders, 2-bone Inverse Kinematics (IK), and rigged 3D avatar
+- [ ] Level 4: 3D rigid-body physics engine and interactive avatar world
+- [ ] Level 4 complete (git tag v0.4-level4, report, and Blender/glTF pipeline)
