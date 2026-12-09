@@ -53,6 +53,18 @@ python src/tracking/hand_tracker.py
 - **Pinch Fingers:** Scales 3D cube in real-time.
 - **Press 'q':** Exits tracking window cleanly.
 
+## Level 4: Advanced 3D Graphics, Rigged Avatar & Physics (Completed)
+
+Level 4 adds a procedural rigged 3D avatar with custom GLSL holographic shaders, 2-bone analytical IK, facial expression blendshapes, and a 3D physics world.
+
+```powershell
+# Run Level 4 holistic avatar & physics demo:
+python demo_level4.py
+python src/cli.py level4
+```
+
+See [docs/LEVEL_4_REPORT.md](file:///c:/Users/FUJITSU/Desktop/motionmind-ai/docs/LEVEL_4_REPORT.md) for full details.
+
 ## Level 2: Machine Learning & Gesture Intelligence (Completed)
 
 Level 2 introduces a trained ensemble Random Forest classifier recognizing **16 custom static gestures** (including Pakistani Sign Language signs) with **94.88% accuracy**, achieving sub-20ms latency and 50 FPS throughput.
