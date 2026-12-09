@@ -292,6 +292,22 @@ function animate() {
   physicsWorld.step(0.016, handState.isTracking ? cube.position : null, isPinching);
   if (handState.holistic) {
     avatar.updateFromHolistic(handState.holistic);
+  } else if (handState.isTracking) {
+    // Mirror hand movement onto the avatar's right arm & head when using hand-only tracker
+    avatar.updateFromHolistic({
+      head_pose: {
+        pitch: handState.targetRot.x * 0.4,
+        yaw: handState.targetRot.y * 0.6,
+        roll: handState.targetRot.z * 0.3,
+      },
+      pose_ik: {
+        right_shoulder_rot: {
+          x: -0.6 + handState.targetPos.y * 0.35,
+          z: 0.25 + handState.targetPos.x * 0.25,
+        },
+        right_elbow_rot: 0.9 + (handState.targetScale - 1.0) * 0.5,
+      },
+    });
   }
 
   renderer.render(scene, camera);
