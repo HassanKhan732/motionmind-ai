@@ -40,6 +40,10 @@ def main():
     # psl subcommand
     psl_p = subparsers.add_parser("psl", help="List Pakistani Sign Language vocabulary and curriculum")
 
+    # level4 subcommand
+    l4_p = subparsers.add_parser("level4", help="Run Level 4 holistic avatar & physics demo")
+    l4_p.add_argument("--ws", action="store_true", help="Enable WebSocket streaming")
+
     args = parser.parse_args()
 
     if args.command == "demo":
@@ -77,6 +81,10 @@ def main():
         for key, info in PSL_STATIC_DICTIONARY.items():
             print(f" {key:<14} | {info['urdu_name']:<24} | {info['english']}")
         print("=" * 60)
+
+    elif args.command == "level4":
+        from demo_level4 import run_level4_demo
+        run_level4_demo(delay_sec=0.15, stream_ws=args.ws)
 
     else:
         parser.print_help()
