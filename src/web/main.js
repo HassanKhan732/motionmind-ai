@@ -4,6 +4,10 @@
  */
 
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+import { ProceduralAvatar } from './avatar.js';
+import { createHolographicMaterial } from './shaders.js';
+import { PhysicsWorld } from './physics.js';
+import { spawnPhysicsSpheres } from './physics_objects.js';
 
 // --- 1. Three.js Scene Setup ---
 const scene = new THREE.Scene();
@@ -38,6 +42,14 @@ scene.add(rimLight);
 const gridHelper = new THREE.GridHelper(12, 24, 0x00ffcc, 0x1e293b);
 gridHelper.position.y = -2.2;
 scene.add(gridHelper);
+
+// Level 4: Rigged 3D Avatar with Holographic Shader & Physics World
+const holoMaterial = createHolographicMaterial(0x0f172a, 0x00ffcc);
+const avatar = new ProceduralAvatar(scene, holoMaterial);
+avatar.root.position.set(2.4, -0.8, -0.5);
+
+const physicsWorld = new PhysicsWorld(-2.2, -9.8);
+spawnPhysicsSpheres(scene, physicsWorld, 3);
 
 // 3D Interactive Cube Mesh
 const geometry = new THREE.BoxGeometry(1.6, 1.6, 1.6);
@@ -273,6 +285,14 @@ function animate() {
   particleCloud.rotation.y += 0.002;
   particleCloud.rotation.x += 0.001;
   particleCloud.position.copy(cube.position);
+
+  // Level 4: Update shader time, physics world, and avatar
+  holoMaterial.uniforms.uTime.value = performance.now() * 0.001;
+  const isPinching = handState.gesture && handState.gesture.name === 'Pinch';
+  physicsWorld.step(0.016, handState.isTracking ? cube.position : null, isPinching);
+  if (handState.holistic) {
+    avatar.updateFromHolistic(handState.holistic);
+  }
 
   renderer.render(scene, camera);
 }
