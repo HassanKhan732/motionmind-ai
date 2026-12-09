@@ -179,7 +179,7 @@ Do not begin hand tracking until instructed.
 - [x] Level 3: Movement-based gesture dataset (swipe, circle, wave)
 - [x] Level 3: Train and evaluate temporal sequence model (LSTM / Transformer)
 - [x] Level 3 complete (git tag v0.3-level3, ONNX export, and real-time pose+motion recognition)
-- [ ] Level 4: MediaPipe Pose & Face perception and skeletal rig feature extraction
-- [ ] Level 4: Custom GLSL shaders, 2-bone Inverse Kinematics (IK), and rigged 3D avatar
-- [ ] Level 4: 3D rigid-body physics engine and interactive avatar world
-- [ ] Level 4 complete (git tag v0.4-level4, report, and Blender/glTF pipeline)
+- [x] Level 4: MediaPipe Pose & Face perception and skeletal rig feature extraction
+- [x] Level 4: Custom GLSL shaders, 2-bone Inverse Kinematics (IK), and rigged 3D avatar
+- [x] Level 4: 3D rigid-body physics engine and interactive avatar world
+- [x] Level 4 complete (git tag v0.4-level4, report, and Blender/glTF pipeline)
